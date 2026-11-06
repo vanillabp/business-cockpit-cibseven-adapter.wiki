@@ -132,7 +132,7 @@ business key to a called process on its own. The CIB seven adapter adds
 `camunda:in businessKey="#{execution.processBusinessKey}"` to a call activity whose called process
 shares the aggregate of its caller. CIB seven reads only the `camunda` namespace and has none of its
 own. See
-[What the adapter changes in the BPMN it deploys](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki#what-the-adapter-changes-in-the-bpmn-it-deploys)
+[What the adapter changes in the BPMN it deploys](https://github.com/vanillabp/camunda7-adapter/wiki#what-the-adapter-changes-in-the-bpmn-it-deploys)
 in the wiki of the Camunda 7 adapter, which holds for the CIB seven adapter as well.
 A `camunda:in businessKey` you model yourself wins over it, so it has to pass the aggregate's id as
 well. Otherwise the cockpit reports none of the tasks of that process, and only a DEBUG line says so.
