@@ -78,8 +78,10 @@ The same one dependency; it is a Quarkus extension and it brings the neutral hal
 </dependency>
 ```
 
-Both show the release 1.0.0. Until it is out, take the snapshot of `main`. Its version is the one
-in the pom of this repository.
+Both show the release 1.0.0, which is for CIB seven 3.0. From 1.0.1 on, the version carries the CIB
+seven minor as well, so the release after it is `1.0.1-3.0`. The snapshot of `main` has its version
+in the pom of this repository, in the same form, for example `1.0.1-3.0-SNAPSHOT`.
+[Supported CIB seven version](#supported-cib-seven-version) says which version to pick.
 
 ### The smallest configuration which works
 
@@ -375,8 +377,15 @@ The cockpit adapter keeps nothing in the database, so there is nothing to move.
 This adapter reaches into engine internals, a parse listener and a history event handler. So it is
 built for exactly the CIB seven minor the
 [VanillaBP CIB seven adapter](https://github.com/vanillabp/cibseven-adapter/wiki#supported-cib-seven-version)
-is built for. The adapter carries that minor in its version, and this adapter asks for the same
-one. It is built and tested with the CIB seven adapter `2.0.0-2.2-SNAPSHOT` and CIB seven 2.2.0. A
-patch release of CIB seven 2.2 is fine, because a patch keeps the API. Do not set another CIB seven
-minor in your application.
+is built for. The adapter carries that minor in its version, and from 1.0.1 on this adapter carries
+it as well: `1.0.1-3.0` is version 1.0.1 for CIB seven 3.0. Pick the version whose minor is the
+minor of your CIB seven adapter.
+
+| This adapter         | CIB seven adapter    | CIB seven it is built and tested with |
+|----------------------|----------------------|---------------------------------------|
+| `1.0.1-3.0-SNAPSHOT` | `2.0.2-3.0-SNAPSHOT` | 3.0.0                                 |
+| `1.0.0`              | `2.0.1-3.0`          | 3.0.0                                 |
+
+1.0.0 was released before the suffix and is for CIB seven 3.0. A patch release of CIB seven 3.0 is
+fine, because a patch keeps the API. Do not set another CIB seven minor in your application.
 [(why)](https://github.com/vanillabp/business-cockpit-cibseven-adapter/blob/main/DECISIONS.md#2-the-extension-pins-the-cib-seven-minor-of-the-cib-seven-adapter-and-there-is-one-line-of-it)
